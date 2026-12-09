@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+node_modules
+dist
+e2e
+ci
+test-results*
+playwright-report
+.env
+.env.local
+Dockerfile
+wall.json

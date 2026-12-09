@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+.claude/
+test-results/
+test-results-shots/
+test-results-sync/
+playwright-report/
+allure-results/

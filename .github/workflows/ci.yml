@@ -1,0 +1,22 @@
+# Pull request gates. The real work lives in the platform repo's reusable workflow.
+# While the platform is being built this follows `main`; it is pinned to a commit SHA once the workflows settle.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      security-events: write
+    uses: avkExplorer/avk-platform/.github/workflows/ci.yml@cac8e8d9634c3761a198f1d0e1064140e435c167
+    with:
+      stack: static
