@@ -7,8 +7,6 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm test && npm run build
-# The platform generates the policy pages at the repository root.
-RUN for d in legal .well-known; do if [ -d "$d" ]; then cp -r "$d" dist/; fi; done
 
 FROM nginxinc/nginx-unprivileged@sha256:a8cb0f33d51fa107c96fd2bd3a71aaf564ec131e9d2bdf8700944f0ed8b170d7
 # The publisher rebuilds the base image only now and then: take the Alpine package fixes released since, so the image scan stays clean.
