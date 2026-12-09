@@ -1,10 +1,23 @@
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { cpSync, existsSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
+
+let out = 'dist';
 
 export default defineConfig({
   plugins: [
     react(),
+    {
+      // The platform writes the policy pages next to index.html; they must ship with every build.
+      name: 'policy-pages',
+      configResolved(config) {
+        out = config.build.outDir;
+      },
+      closeBundle() {
+        for (const dir of ['legal', '.well-known']) if (existsSync(dir)) cpSync(dir, `${out}/${dir}`, { recursive: true });
+      },
+    },
     {
       // Added here, not in index.html: the platform's page check looks for linked files at the repository root.
       name: 'app-icons',
