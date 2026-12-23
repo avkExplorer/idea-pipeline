@@ -1,7 +1,7 @@
 # Build:  docker build -t idea-pipeline .
 # Stage 1 tests and builds the app; stage 2 is the platform's static-site server. Both base images are pinned by digest.
 
-FROM node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
+FROM node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
